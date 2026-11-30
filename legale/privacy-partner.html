@@ -94,8 +94,8 @@
       <div class="trattamento">
         <h3>Punto vendita e verifica</h3>
         <dl>
-          <dt>COSA</dt><dd>Insegna e nome del punto vendita, ragione sociale, partita IVA, codice del punto vendita, posizione, orari di apertura, servizio di ritiro attivo o no, esito della verifica e motivo di un eventuale rifiuto, attivazione e motivo di una disattivazione.</dd>
-          <dt>PERCHÉ</dt><dd>Mostrare il punto vendita ai clienti che inquadrano il suo QR, ricevere ordini negli orari giusti e verificare, prima di renderlo visibile, che dietro ci sia un'impresa reale.</dd>
+          <dt>COSA</dt><dd>Insegna e nome del punto vendita, ragione sociale, partita IVA, codice del punto vendita, posizione, orari di apertura, servizio di ritiro attivo o no, se i mancati ritiri sospendono i clienti, esito della verifica (compreso quello del controllo su VIES: partita IVA attiva o no, denominazione e indirizzo registrati) e motivo di un eventuale rifiuto, attivazione e motivo di una disattivazione.</dd>
+          <dt>PERCHÉ</dt><dd>Mostrare il punto vendita ai clienti che inquadrano il suo QR, ricevere ordini negli orari giusti e verificare, prima di renderlo visibile, che dietro ci sia un'impresa reale. Alla registrazione controlliamo la partita IVA su VIES, il servizio della Commissione europea: se è attiva e la denominazione corrisponde alla ragione sociale il punto vendita è visibile subito, altrimenti lo verifichiamo noi.</dd>
           <dt>BASE</dt><dd>Contratto; legittimo interesse a evitare punti vendita falsi (art. 6.1.f).</dd>
           <dt>PER QUANTO</dt><dd>Finché il punto vendita esiste. Un punto vendita senza ordini si elimina dal pannello, e con lui personale, ruoli, collegamento al gestionale e catalogo; uno con ordini nello storico si può solo disattivare, per non perdere la prova delle consegne. Alla chiusura del contratto lo cancelliamo noi su richiesta.</dd>
         </dl>
@@ -124,7 +124,7 @@
       <div class="trattamento">
         <h3>Collegamento al gestionale e catalogo</h3>
         <dl>
-          <dt>COSA</dt><dd>Indirizzo del gestionale, chiave di accesso (conservata cifrata), stato ed errori del collegamento; il catalogo importato ogni notte (articoli, prezzi, lotti, scadenze, offerte) e gli abbinamenti fra gli articoli del Partner e i prodotti NutriQuore.</dd>
+          <dt>COSA</dt><dd>Indirizzo del gestionale, chiave di accesso (conservata cifrata), stato ed errori del collegamento; il catalogo importato ogni notte (articoli, prezzi, lotti, scadenze, offerte) e gli abbinamenti fra gli articoli del Partner e i prodotti NutriQuore. Per i negozi senza gestionale, i prodotti spuntati nel pannello con prezzi, offerte e quelli da finire.</dd>
           <dt>PERCHÉ</dt><dd>Comporre le liste dei clienti con gli articoli davvero disponibili. Per configurare il collegamento e abbinare gli articoli usiamo anche un sistema di intelligenza artificiale (OpenAI), a cui mandiamo un riassunto di cosa risponde il gestionale e i nomi degli articoli: mai la chiave di accesso.</dd>
           <dt>BASE</dt><dd>Contratto.</dd>
           <dt>PER QUANTO</dt><dd>L'ultimo catalogo importato, finché il punto vendita esiste; gli abbinamenti, finché servono.</dd>
@@ -165,7 +165,7 @@
 
     <section id="clienti">
       <h2>3. I dati dei clienti</h2>
-      <p>I clienti che si collegano al punto vendita con il QR sono utenti di NutriQuore, e i loro dati li tratta NutriQuore secondo l'<a href="/legale/privacy.html">informativa per chi fa la spesa</a>. Il Partner non riceve il loro nome né la loro email: degli ordini vede solo codice di ritiro, fascia oraria e prodotti, e nel pannello trova numeri complessivi (clienti collegati, ordini, prodotti in scadenza salvati), mai persone singole. Per la vendita e la consegna in negozio il Partner è titolare autonomo dei dati che raccoglie in cassa.</p>
+      <p>I clienti che si collegano al punto vendita con il QR sono utenti di NutriQuore, e i loro dati li tratta NutriQuore secondo l'<a href="/legale/privacy.html">informativa per chi fa la spesa</a>. Il Partner non riceve il loro nome né la loro email: degli ordini vede solo codice di ritiro, fascia oraria e prodotti, e nel pannello trova numeri complessivi (clienti collegati, ordini, prodotti in scadenza salvati, prodotti che servirebbero ai suoi clienti e non ha, da 5 persone in su), mai persone singole. Per la vendita e la consegna in negozio il Partner è titolare autonomo dei dati che raccoglie in cassa.</p>
     </section>
 
     <section id="destinatari">
@@ -174,6 +174,7 @@
         <li><strong>Il direttore</strong> vede i dati dei suoi punti vendita e del suo personale; il personale vede solo le sezioni per cui ha il permesso.</li>
         <li><strong>Le persone dello staff di NutriQuore</strong> e la nutrizionista, autorizzate e tenute alla riservatezza, per verifica, assistenza e abbinamento degli articoli.</li>
         <li><strong>I nostri fornitori</strong>, con un contratto che li obbliga a trattare i dati solo su nostra istruzione (art. 28 GDPR): Supabase, Inc. (database e funzioni del server; dati in {{regioneSupabase}}); OpenAI (configurazione del collegamento al gestionale e abbinamento degli articoli; OpenAI non usa questi dati per addestrare i modelli); Hetzner Online GmbH (server del sito e del pannello, Germania); Cloudflare, Inc. (DNS e protezione del traffico).</li>
+        <li><strong>La Commissione europea</strong>, a cui mandiamo solo la partita IVA, alla registrazione, per controllarla sul servizio VIES.</li>
         <li><strong>Il nostro consulente fiscale</strong>, per la contabilità e le fatture.</li>
         <li><strong>Le autorità</strong>, solo se la legge ce lo impone.</li>
       </ul>
